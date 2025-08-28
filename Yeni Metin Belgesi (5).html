@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work Online – UI Mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1115;
+      --elev:#151922;
+      --card:#171b25;
+      --muted:#8b90a3;
+      --text:#e6e9f2;
+      --primary:#6c63ff;
+      --secondary:#00c9a7;
+      --danger:#ff6b6b;
+      --accent:#8b5cf6;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background: radial-gradient(1200px 800px at 10% -10%, rgba(108,99,255,.18), transparent 50%),
+                 radial-gradient(1000px 700px at 110% 10%, rgba(0,201,167,.16), transparent 55%), var(--bg);
+      color:var(--text); font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      display:grid; grid-template-columns:260px 1fr; grid-template-rows:72px 1fr; grid-template-areas:
+        "sidebar header"
+        "sidebar main";
+    }
+    /* Sidebar */
+    aside{
+      grid-area:sidebar; padding:18px; border-right:1px solid rgba(255,255,255,.05);
+      backdrop-filter:saturate(120%) blur(6px);
+    }
+    .brand{display:flex; align-items:center; gap:10px; margin-bottom:14px}
+    .logo{width:36px;height:36px;border-radius:12px; background: linear-gradient(135deg, var(--primary), var(--secondary)); display:grid;place-items:center; font-weight:800; color:#0d0f14}
+    .brand h1{font:700 18px Poppins,Inter; margin:0}
+    nav{margin-top:12px}
+    .nav-sec{color:var(--muted); font-size:12px; letter-spacing:.12em; text-transform:uppercase; margin:18px 10px 8px}
+    .nav a{display:flex; align-items:center; gap:12px; padding:12px 14px; color:inherit; text-decoration:none; border-radius:12px; transition:.2s background}
+    .nav a:hover{background:rgba(255,255,255,.04)}
+    .nav a.active{background:linear-gradient(135deg, rgba(108,99,255,.18), rgba(0,201,167,.14));}
+    .nav .icon{width:20px;opacity:.9}
+
+    /* Header */
+    header{
+      grid-area:header; display:flex; align-items:center; justify-content:space-between;
+      padding:16px 22px; border-bottom:1px solid rgba(255,255,255,.05);
+      backdrop-filter:saturate(120%) blur(6px);
+    }
+    .search{display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); border-radius:14px; padding:10px 14px; min-width:320px}
+    .search input{background:transparent; border:none; outline:none; color:var(--text); width:100%}
+    .header-actions{display:flex; align-items:center; gap:12px}
+    .pill{padding:8px 12px; border-radius:999px; background:rgba(108,99,255,.18); border:1px solid rgba(108,99,255,.25); font-weight:600}
+    .avatar{width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, #1f2330, #22283a); display:grid; place-items:center; font-weight:800}
+
+    /* Main */
+    main{grid-area:main; padding:22px; overflow:auto}
+
+    .grid{display:grid; gap:18px}
+    .grid.top{grid-template-columns: repeat(4, minmax(0,1fr))}
+    .grid.mid{grid-template-columns: 1.2fr 1fr; align-items:start}
+    .grid.bottom{grid-template-columns: 1fr 1fr}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px}
+    .card h3{margin:0 0 10px; font:700 16px Inter}
+    .muted{color:var(--muted)}
+
+    /* Stat cards */
+    .stat{display:flex; gap:12px; align-items:center}
+    .stat .bubble{width:40px;height:40px;border-radius:12px; display:grid;place-items:center; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08)}
+    .stat h2{margin:0; font:700 22px Inter}
+    .stat p{margin:0; font-size:12px; color:var(--muted)}
+
+    /* Timer Hub */
+    .tabs{display:flex; gap:8px; margin-bottom:14px}
+    .tabs label{padding:8px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.03); cursor:pointer; font-weight:600}
+    input[type=radio]{display:none}
+    .tab-panel{display:none}
+    #tab-pomo:checked ~ .panels #panel-pomo,
+    #tab-count:checked ~ .panels #panel-count,
+    #tab-stop:checked ~ .panels #panel-stop,
+    #tab-alarm:checked ~ .panels #panel-alarm{display:block}
+    /* selected visual */
+    #tab-pomo:checked ~ .tabs label[for=tab-pomo],
+    #tab-count:checked ~ .tabs label[for=tab-count],
+    #tab-stop:checked ~ .tabs label[for=tab-stop],
+    #tab-alarm:checked ~ .tabs label[for=tab-alarm]{
+      background:linear-gradient(135deg, rgba(108,99,255,.28), rgba(0,201,167,.18));
+      border-color:transparent
+    }
+
+    .timer-face{display:grid; place-items:center; aspect-ratio:1/1; border-radius:24px; background:radial-gradient(60% 60% at 30% 20%, rgba(255,255,255,.06), transparent 60%), #121521; border:1px solid rgba(255,255,255,.06)}
+    .timer-time{font:800 48px Poppins,Inter; letter-spacing:.04em}
+    .timer-sub{color:var(--muted); margin-top:6px}
+    .actions{display:flex; gap:10px; margin-top:12px}
+    .btn{padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.03); font-weight:700}
+    .btn.primary{background:linear-gradient(135deg, var(--primary), var(--secondary)); color:#0b0d12; border:0}
+    .btn.ghost{background:transparent}
+
+    /* Work Tracker */
+    .chart{height:160px; display:flex; align-items:flex-end; gap:10px}
+    .bar{flex:1; background:linear-gradient(180deg, rgba(108,99,255,.8), rgba(108,99,255,.25)); border-radius:10px 10px 4px 4px; position:relative; border:1px solid rgba(108,99,255,.35)}
+    .bar small{position:absolute; bottom:-20px; left:50%; transform:translateX(-50%); color:var(--muted); font-size:11px}
+
+    /* To-Do */
+    .todo-item{display:flex; align-items:center; gap:10px; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.02); margin-bottom:8px}
+    .todo-item input[type=checkbox]{width:18px;height:18px;border-radius:6px}
+    .todo-item .tag{font-size:11px; padding:4px 8px; border-radius:999px; border:1px solid rgba(255,255,255,.08); color:var(--muted)}
+    .todo-add{display:flex; gap:10px; margin-top:10px}
+    .todo-add input{flex:1; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.03); color:var(--text)}
+    .todo-add button{padding:12px 14px; border-radius:12px; border:0; background:linear-gradient(135deg, var(--primary), var(--secondary)); color:#0b0d12; font-weight:800}
+
+    /* Notes */
+    .notes{display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:12px}
+    .note{padding:14px; border-radius:14px; border:1px solid rgba(255,255,255,.06); background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02))}
+    .note h4{margin:0 0 6px; font-weight:700}
+    .note p{margin:0; color:#cdd1df}
+
+    /* Responsive */
+    @media (max-width:1100px){
+      body{grid-template-columns:86px 1fr}
+      .brand h1{display:none}
+      .nav span{display:none}
+      .grid.top{grid-template-columns: repeat(2, 1fr)}
+      .grid.mid{grid-template-columns: 1fr}
+      .grid.bottom{grid-template-columns: 1fr}
+      .notes{grid-template-columns: repeat(2, minmax(0,1fr))}
+    }
+    @media (max-width:640px){
+      body{grid-template-columns:1fr; grid-template-rows:60px auto auto; grid-template-areas:
+        "header"
+        "main"
+        "sidebar";}
+      aside{order:3}
+      .search{min-width:0}
+      .grid.top{grid-template-columns:1fr}
+      .notes{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside>
+    <div class="brand">
+      <div class="logo">WO</div>
+      <h1>Work Online</h1>
+    </div>
+    <nav class="nav">
+      <div class="nav-sec">Genel</div>
+      <a class="active" href="#">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 12l9-9 9 9-1.5 1.5L20 20h-5v-5H9v5H4v-6.5z"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="#">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zm0-6C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+        <span>Zamanlama</span>
+      </a>
+      <a href="#">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v2H3V5zm0 6h18v2H3v-2zm0 6h18v2H3v-2z"/></svg>
+        <span>Work Tracker</span>
+      </a>
+      <a href="#">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/></svg>
+        <span>Yapılacaklar</span>
+      </a>
+      <a href="#">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h14l2 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm2 4h10v2H6V8zm0 4h10v2H6v-2z"/></svg>
+        <span>Notlar</span>
+      </a>
+      <div class="nav-sec">Diğer</div>
+      <a href="#">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15.5A3.5 3.5 0 1112 8.5a3.5 3.5 0 010 7zm7.94-4.5a7.963 7.963 0 00-.63-2.4l2.19-1.69-2-3.46-2.6 1A8.08 8.08 0 0012 2.06V0H8v2.06A8.08 8.08 0 004.29 3.45l-2.6-1-2 3.46L1.88 7.6c-.27.76-.48 1.56-.6 2.4H0v3h1.28c.12.84.33 1.64.6 2.4L.06 17.6l2 3.46 2.6-1A8.08 8.08 0 0012 21.94V24h4v-2.06a8.08 8.08 0 003.71-1.39l2.6 1 2-3.46-2.19-1.69c.27-.76.48-1.56.63-2.4H24v-3h-4.06z"/></svg>
+        <span>Ayarlar</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Header -->
+  <header>
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 5 1.5-1.5-5-5z"/></svg>
+      <input placeholder="Ara (Görev, Not, Oturum)" />
+    </div>
+    <div class="header-actions">
+      <span class="pill">Bugünkü hedef: 5s</span>
+      <div class="avatar">YO</div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main>
+    <!-- Top Stats -->
+    <section class="grid top">
+      <div class="card stat">
+        <div class="bubble">⏱️</div>
+        <div>
+          <h2>2s 30dk</h2>
+          <p>Bugünkü toplam odak</p>
+        </div>
+      </div>
+      <div class="card stat">
+        <div class="bubble">✅</div>
+        <div>
+          <h2>3 / 5</h2>
+          <p>Tamamlanan görevler</p>
+        </div>
+      </div>
+      <div class="card stat">
+        <div class="bubble">🔥</div>
+        <div>
+          <h2>4 gün</h2>
+          <p>Streak</p>
+        </div>
+      </div>
+      <div class="card stat">
+        <div class="bubble">🎯</div>
+        <div>
+          <h2>%70</h2>
+          <p>Haftalık hedef ilerleme</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Middle: Timer Hub + Work Tracker -->
+    <section class="grid mid">
+      <div class="card">
+        <h3>Zaman Yönetimi</h3>
+        <!-- Tabs (CSS-only) -->
+        <input type="radio" name="timer-tabs" id="tab-pomo" checked>
+        <input type="radio" name="timer-tabs" id="tab-count">
+        <input type="radio" name="timer-tabs" id="tab-stop">
+        <input type="radio" name="timer-tabs" id="tab-alarm">
+
+        <div class="tabs">
+          <label for="tab-pomo">Pomodoro</label>
+          <label for="tab-count">Geri Sayım</label>
+          <label for="tab-stop">Kronometre</label>
+          <label for="tab-alarm">Alarm</label>
+        </div>
+
+        <div class="panels">
+          <!-- Pomodoro Panel -->
+          <div class="tab-panel" id="panel-pomo">
+            <div class="timer-face">
+              <div>
+                <div class="timer-time">25:00</div>
+                <div class="timer-sub">Oturum: Çalışma • 1/4</div>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn primary" aria-disabled="true">Başlat</button>
+              <button class="btn" aria-disabled="true">Duraklat</button>
+              <button class="btn ghost" aria-disabled="true">Sıfırla</button>
+            </div>
+          </div>
+
+          <!-- Countdown Panel -->
+          <div class="tab-panel" id="panel-count">
+            <div class="timer-face">
+              <div>
+                <div class="timer-time">00:30:00</div>
+                <div class="timer-sub">Hedef süre: 30 dk</div>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn primary" aria-disabled="true">Başlat</button>
+              <button class="btn ghost" aria-disabled="true">Süre Ayarla</button>
+            </div>
+          </div>
+
+          <!-- Stopwatch Panel -->
+          <div class="tab-panel" id="panel-stop">
+            <div class="timer-face">
+              <div>
+                <div class="timer-time">00:00.00</div>
+                <div class="timer-sub">Turları kaydet</div>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn primary" aria-disabled="true">Başlat</button>
+              <button class="btn" aria-disabled="true">Tur</button>
+              <button class="btn ghost" aria-disabled="true">Sıfırla</button>
+            </div>
+          </div>
+
+          <!-- Alarm Panel -->
+          <div class="tab-panel" id="panel-alarm">
+            <div class="timer-face">
+              <div>
+                <div class="timer-time">07:30</div>
+                <div class="timer-sub">Sonraki alarm</div>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn primary" aria-disabled="true">Alarm Ekle</button>
+              <button class="btn ghost" aria-disabled="true">Ses Seç</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Work Tracker (Haftalık)</h3>
+        <div class="chart" aria-hidden="true">
+          <div class="bar" style="height:40%"><small>Pzt</small></div>
+          <div class="bar" style="height:65%"><small>Sal</small></div>
+          <div class="bar" style="height:30%"><small>Çar</small></div>
+          <div class="bar" style="height:80%"><small>Per</small></div>
+          <div class="bar" style="height:55%"><small>Cum</small></div>
+          <div class="bar" style="height:20%"><small>Cmt</small></div>
+          <div class="bar" style="height:70%"><small>Paz</small></div>
+        </div>
+        <p class="muted" style="margin-top:10px">Hedef: 10 saat • Tamamlanan: 7 saat (%70)</p>
+      </div>
+    </section>
+
+    <!-- Bottom: To-Do + Notes -->
+    <section class="grid bottom" style="margin-top:8px">
+      <div class="card">
+        <h3>Yapılacaklar</h3>
+        <div class="todo-item">
+          <input type="checkbox" id="t1">
+          <label for="t1" style="flex:1">2 saat ders çalışma</label>
+          <span class="tag">Okul</span>
+        </div>
+        <div class="todo-item">
+          <input type="checkbox" id="t2" checked>
+          <label for="t2" style="flex:1">Projeye issue aç</label>
+          <span class="tag">İş</span>
+        </div>
+        <div class="todo-item">
+          <input type="checkbox" id="t3">
+          <label for="t3" style="flex:1">10 dk esneme</label>
+          <span class="tag">Kişisel</span>
+        </div>
+        <div class="todo-add">
+          <input placeholder="Yeni görev ekle… (Enter yok, mockup)" />
+          <button aria-disabled="true">Ekle</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Notlar</h3>
+        <div class="notes">
+          <article class="note">
+            <h4>Derin çalışma kuralları</h4>
+            <p>Bildirim kapat, tek hedef, 50 dk odak + 10 dk mola.</p>
+          </article>
+          <article class="note">
+            <h4>Veri seti fikirleri</h4>
+            <p>Github issues, Kaggle medical images, Türkçe haber sınıflandırma…</p>
+          </article>
+          <article class="note">
+            <h4>Okunacaklar</h4>
+            <p>Atomic Habits 3. bölüm: Sistemler vs. hedefler.</p>
+          </article>
+          <article class="note">
+            <h4>Video notu</h4>
+            <p>Pomodoro intro 10 sn, basit animasyon, lo-fi.</p>
+          </article>
+          <article class="note">
+            <h4>Fikir</h4>
+            <p>"Focus Scene" – tek tuş ile dikkat ekranı.</p>
+          </article>
+          <article class="note">
+            <h4>Yapılacaklar (ek)</h4>
+            <p>Ses paketleri: yağmur, kafe, dalga – loop.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  /* ============ Timer Hub ============ */
+  // Pomodoro Timer
+  let pomodoroInterval;
+  let pomodoroTime = 25 * 60; // 25 dakika
+  let currentPomodoroTime = pomodoroTime;
+  let pomodoroSession = 1;
+  let pomodoroTotalSessions = 4;
+  let isPomodoroRunning = false;
+  
+  // Countdown Timer
+  let countdownInterval;
+  let countdownTime = 30 * 60; // 30 dakika
+  let currentCountdownTime = countdownTime;
+  let isCountdownRunning = false;
+  
+  // Stopwatch
+  let stopwatchInterval;
+  let stopwatchTime = 0;
+  let isStopwatchRunning = false;
+  let laps = [];
+  
+  // Alarm
+  let alarms = [];
+  let alarmCheckInterval;
+  
+  // DOM Elements
+  const pomodoroDisplay = document.querySelector('#panel-pomo .timer-time');
+  const pomodoroSubDisplay = document.querySelector('#panel-pomo .timer-sub');
+  const pomodoroStartBtn = document.querySelector('#panel-pomo .btn.primary');
+  const pomodoroPauseBtn = document.querySelector('#panel-pomo .btn:nth-child(2)');
+  const pomodoroResetBtn = document.querySelector('#panel-pomo .btn.ghost');
+  
+  const countdownDisplay = document.querySelector('#panel-count .timer-time');
+  const countdownSubDisplay = document.querySelector('#panel-count .timer-sub');
+  const countdownStartBtn = document.querySelector('#panel-count .btn.primary');
+  const countdownSetBtn = document.querySelector('#panel-count .btn.ghost');
+  
+  const stopwatchDisplay = document.querySelector('#panel-stop .timer-time');
+  const stopwatchSubDisplay = document.querySelector('#panel-stop .timer-sub');
+  const stopwatchStartBtn = document.querySelector('#panel-stop .btn.primary');
+  const stopwatchLapBtn = document.querySelector('#panel-stop .btn:nth-child(2)');
+  const stopwatchResetBtn = document.querySelector('#panel-stop .btn.ghost');
+  
+  const alarmDisplay = document.querySelector('#panel-alarm .timer-time');
+  const alarmSubDisplay = document.querySelector('#panel-alarm .timer-sub');
+  const alarmAddBtn = document.querySelector('#panel-alarm .btn.primary');
+  const alarmSoundBtn = document.querySelector('#panel-alarm .btn.ghost');
+  
+  // Format time function
+  function formatTime(seconds, isMilliseconds = false) {
+    if (isMilliseconds) {
+      const ms = Math.floor((seconds % 1000) / 10);
+      seconds = Math.floor(seconds / 1000);
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}.${ms.toString().padStart(2, '0')}`;
+    } else {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+  }
+  
+  // Pomodoro Functions
+  function updatePomodoroDisplay() {
+    pomodoroDisplay.textContent = formatTime(currentPomodoroTime);
+    pomodoroSubDisplay.textContent = `Oturum: ${isPomodoroRunning ? 'Çalışma' : 'Mola'} • ${pomodoroSession}/${pomodoroTotalSessions}`;
+  }
+  
+  function startPomodoro() {
+    if (isPomodoroRunning) return;
+    
+    isPomodoroRunning = true;
+    pomodoroStartBtn.textContent = 'Duraklat';
+    pomodoroStartBtn.classList.add('pause');
+    
+    pomodoroInterval = setInterval(() => {
+      if (currentPomodoroTime > 0) {
+        currentPomodoroTime--;
+        updatePomodoroDisplay();
+      } else {
+        clearInterval(pomodoroInterval);
+        pomodoroSession++;
+        
+        if (pomodoroSession > pomodoroTotalSessions) {
+          alert('Tüm pomodoro oturumları tamamlandı! 🎉');
+          resetPomodoro();
+        } else {
+          alert(isPomodoroRunning ? 'Çalışma süresi bitti! Mola zamanı. 🍵' : 'Mola bitti! Çalışmaya devam. 💪');
+          isPomodoroRunning = !isPomodoroRunning;
+          currentPomodoroTime = isPomodoroRunning ? 25 * 60 : 5 * 60;
+          updatePomodoroDisplay();
+          startPomodoro();
+        }
+      }
+    }, 1000);
+  }
+  
+  function pausePomodoro() {
+    clearInterval(pomodoroInterval);
+    isPomodoroRunning = false;
+    pomodoroStartBtn.textContent = 'Başlat';
+    pomodoroStartBtn.classList.remove('pause');
+  }
+  
+  function resetPomodoro() {
+    clearInterval(pomodoroInterval);
+    isPomodoroRunning = false;
+    currentPomodoroTime = pomodoroTime;
+    pomodoroSession = 1;
+    pomodoroStartBtn.textContent = 'Başlat';
+    pomodoroStartBtn.classList.remove('pause');
+    updatePomodoroDisplay();
+  }
+  
+  // Countdown Functions
+  function updateCountdownDisplay() {
+    countdownDisplay.textContent = formatTime(currentCountdownTime);
+  }
+  
+  function startCountdown() {
+    if (isCountdownRunning) return;
+    
+    isCountdownRunning = true;
+    countdownStartBtn.textContent = 'Duraklat';
+    countdownStartBtn.classList.add('pause');
+    
+    countdownInterval = setInterval(() => {
+      if (currentCountdownTime > 0) {
+        currentCountdownTime--;
+        updateCountdownDisplay();
+      } else {
+        clearInterval(countdownInterval);
+        isCountdownRunning = false;
+        countdownStartBtn.textContent = 'Başlat';
+        countdownStartBtn.classList.remove('pause');
+        alert('Geri sayım tamamlandı! ⏰');
+      }
+    }, 1000);
+  }
+  
+  function setCountdownTime() {
+    const newTime = prompt('Yeni süreyi dakika cinsinden girin:');
+    if (newTime && !isNaN(newTime) && newTime > 0) {
+      countdownTime = newTime * 60;
+      currentCountdownTime = countdownTime;
+      updateCountdownDisplay();
+      countdownSubDisplay.textContent = `Hedef süre: ${newTime} dk`;
+    }
+  }
+  
+  // Stopwatch Functions
+  function updateStopwatchDisplay() {
+    stopwatchDisplay.textContent = formatTime(stopwatchTime, true);
+  }
+  
+  function startStopwatch() {
+    if (isStopwatchRunning) return;
+    
+    isStopwatchRunning = true;
+    stopwatchStartBtn.textContent = 'Duraklat';
+    stopwatchStartBtn.classList.add('pause');
+    
+    const startTime = Date.now() - stopwatchTime;
+    
+    stopwatchInterval = setInterval(() => {
+      stopwatchTime = Date.now() - startTime;
+      updateStopwatchDisplay();
+    }, 10);
+  }
+  
+  function pauseStopwatch() {
+    clearInterval(stopwatchInterval);
+    isStopwatchRunning = false;
+    stopwatchStartBtn.textContent = 'Başlat';
+    stopwatchStartBtn.classList.remove('pause');
+  }
+  
+  function recordLap() {
+    if (!isStopwatchRunning) return;
+    
+    laps.push(stopwatchTime);
+    stopwatchSubDisplay.textContent = `Tur ${laps.length}: ${formatTime(stopwatchTime - (laps[laps.length - 2] || 0), true)}`;
+  }
+  
+  function resetStopwatch() {
+    clearInterval(stopwatchInterval);
+    isStopwatchRunning = false;
+    stopwatchTime = 0;
+    laps = [];
+    stopwatchStartBtn.textContent = 'Başlat';
+    stopwatchStartBtn.classList.remove('pause');
+    stopwatchSubDisplay.textContent = 'Turları kaydet';
+    updateStopwatchDisplay();
+  }
+  
+  // Alarm Functions
+  function updateAlarmDisplay() {
+    if (alarms.length > 0) {
+      const nextAlarm = alarms.sort((a, b) => a.time - b.time)[0];
+      const alarmTime = new Date(nextAlarm.time);
+      alarmDisplay.textContent = `${alarmTime.getHours().toString().padStart(2, '0')}:${alarmTime.getMinutes().toString().padStart(2, '0')}`;
+      alarmSubDisplay.textContent = `Sonraki alarm: ${nextAlarm.name}`;
+    } else {
+      alarmDisplay.textContent = '07:30';
+      alarmSubDisplay.textContent = 'Sonraki alarm';
+    }
+  }
+  
+  function addAlarm() {
+    const name = prompt('Alarm adı:');
+    if (!name) return;
+    
+    const timeStr = prompt('Alarm zamanı (HH:MM formatında):');
+    if (!timeStr) return;
+    
+    const [hours, minutes] = timeStr.split(':').map(Number);
+    if (isNaN(hours) || isNaN(minutes) || hours < 0 || hours > 23 || minutes < 0 || minutes > 59) {
+      alert('Geçersiz zaman formatı!');
+      return;
+    }
+    
+    const now = new Date();
+    const alarmTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hours, minutes);
+    
+    // Eğer bugün bu saat geçtiyse, yarına ayarla
+    if (alarmTime < now) {
+      alarmTime.setDate(alarmTime.getDate() + 1);
+    }
+    
+    alarms.push({
+      name: name,
+      time: alarmTime.getTime()
+    });
+    
+    updateAlarmDisplay();
+    alert(`"${name}" alarmı ${timeStr} için ayarlandı.`);
+  }
+  
+  function checkAlarms() {
+    const now = new Date().getTime();
+    
+    alarms = alarms.filter(alarm => {
+      if (now >= alarm.time) {
+        alert(`ALARM: ${alarm.name} ⏰`);
+        return false; // Sil
+      }
+      return true; // Sakla
+    });
+    
+    updateAlarmDisplay();
+  }
+  
+  function changeAlarmSound() {
+    alert('Ses seçme özelliği henüz uygulanmadı.');
+  }
+  
+  // Timer Event Listeners
+  pomodoroStartBtn.addEventListener('click', function() {
+    if (isPomodoroRunning) {
+      pausePomodoro();
+    } else {
+      startPomodoro();
+    }
+  });
+  
+  pomodoroPauseBtn.addEventListener('click', pausePomodoro);
+  pomodoroResetBtn.addEventListener('click', resetPomodoro);
+  
+  countdownStartBtn.addEventListener('click', function() {
+    if (isCountdownRunning) {
+      clearInterval(countdownInterval);
+      isCountdownRunning = false;
+      countdownStartBtn.textContent = 'Başlat';
+      countdownStartBtn.classList.remove('pause');
+    } else {
+      startCountdown();
+    }
+  });
+  
+  countdownSetBtn.addEventListener('click', setCountdownTime);
+  
+  stopwatchStartBtn.addEventListener('click', function() {
+    if (isStopwatchRunning) {
+      pauseStopwatch();
+    } else {
+      startStopwatch();
+    }
+  });
+  
+  stopwatchLapBtn.addEventListener('click', recordLap);
+  stopwatchResetBtn.addEventListener('click', resetStopwatch);
+  
+  alarmAddBtn.addEventListener('click', addAlarm);
+  alarmSoundBtn.addEventListener('click', changeAlarmSound);
+  
+  // Initialize displays
+  updatePomodoroDisplay();
+  updateCountdownDisplay();
+  updateStopwatchDisplay();
+  updateAlarmDisplay();
+  
+  // Start alarm checking
+  alarmCheckInterval = setInterval(checkAlarms, 1000);
+  
+  /* ============ To-Do List ============ */
+  const todoItems = document.querySelectorAll('.todo-item');
+  const todoAddInput = document.querySelector('.todo-add input');
+  const todoAddButton = document.querySelector('.todo-add button');
+  let todoCount = 3; // Mevcut görev sayısı
+  
+  // Mevcut görevler için event listener
+  todoItems.forEach(item => {
+    const checkbox = item.querySelector('input[type="checkbox"]');
+    const label = item.querySelector('label');
+    
+    checkbox.addEventListener('change', function() {
+      if (this.checked) {
+        label.style.textDecoration = 'line-through';
+        label.style.opacity = '0.7';
+        updateCompletedTasks();
+      } else {
+        label.style.textDecoration = 'none';
+        label.style.opacity = '1';
+        updateCompletedTasks();
+      }
+    });
+  });
+  
+  // Yeni görev ekleme
+  todoAddButton.addEventListener('click', addNewTodo);
+  todoAddInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      addNewTodo();
+    }
+  });
+  
+  function addNewTodo() {
+    const taskText = todoAddInput.value.trim();
+    if (!taskText) return;
+    
+    todoCount++;
+    const newTodo = document.createElement('div');
+    newTodo.className = 'todo-item';
+    newTodo.innerHTML = `
+      <input type="checkbox" id="t${todoCount}">
+      <label for="t${todoCount}" style="flex:1">${taskText}</label>
+      <span class="tag">Yeni</span>
+    `;
+    
+    const checkbox = newTodo.querySelector('input[type="checkbox"]');
+    const label = newTodo.querySelector('label');
+    
+    checkbox.addEventListener('change', function() {
+      if (this.checked) {
+        label.style.textDecoration = 'line-through';
+        label.style.opacity = '0.7';
+        updateCompletedTasks();
+      } else {
+        label.style.textDecoration = 'none';
+        label.style.opacity = '1';
+        updateCompletedTasks();
+      }
+    });
+    
+    document.querySelector('.todo-item:last-child').after(newTodo);
+    todoAddInput.value = '';
+    
+    updateCompletedTasks();
+  }
+  
+  function updateCompletedTasks() {
+    const totalTasks = document.querySelectorAll('.todo-item').length;
+    const completedTasks = document.querySelectorAll('.todo-item input:checked').length;
+    
+    // İstatistik kartını güncelle
+    const completedTasksElement = document.querySelector('.stat:nth-child(2) h2');
+    if (completedTasksElement) {
+      completedTasksElement.textContent = `${completedTasks} / ${totalTasks}`;
+    }
+  }
+  
+  /* ============ Notes ============ */
+  // Not ekleme özelliği (basit uygulama)
+  const notesContainer = document.querySelector('.notes');
+  
+  function addNote(title, content) {
+    const noteElement = document.createElement('article');
+    noteElement.className = 'note';
+    noteElement.innerHTML = `
+      <h4>${title}</h4>
+      <p>${content}</p>
+    `;
+    notesContainer.appendChild(noteElement);
+  }
+  
+  // Örnek: Yeni not ekleme butonu (UI'da yok ama fonksiyonel)
+  const addNoteButton = document.createElement('button');
+  addNoteButton.textContent = 'Yeni Not Ekle';
+  addNoteButton.className = 'btn primary';
+  addNoteButton.style.marginTop = '10px';
+  addNoteButton.addEventListener('click', function() {
+    const title = prompt('Not başlığı:');
+    if (!title) return;
+    
+    const content = prompt('Not içeriği:');
+    if (!content) return;
+    
+    addNote(title, content);
+  });
+  
+  document.querySelector('.card:last-child h3').after(addNoteButton);
+  
+  /* ============ Search Functionality ============ */
+  const searchInput = document.querySelector('.search input');
+  
+  searchInput.addEventListener('input', function() {
+    const searchTerm = this.value.toLowerCase();
+    
+    if (searchTerm.length < 2) return;
+    
+    // Görevlerde ara
+    document.querySelectorAll('.todo-item label').forEach(label => {
+      const taskText = label.textContent.toLowerCase();
+      label.parentElement.style.display = taskText.includes(searchTerm) ? 'flex' : 'none';
+    });
+    
+    // Notlarda ara
+    document.querySelectorAll('.note').forEach(note => {
+      const noteText = note.textContent.toLowerCase();
+      note.style.display = noteText.includes(searchTerm) ? 'block' : 'none';
+    });
+  });
+  
+  /* ============ Initialize ============ */
+  updateCompletedTasks();
+});
+</script>
+</html>
